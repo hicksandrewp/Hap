@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Portal - Personal Website{% endblock %}
+
+{% block content %}
+<div class="portal-page">
+    <div class="portal-header">
+        <h1>Welcome, {{ user.username }}</h1>
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </div>
+    
+    <div class="portal-grid">
+        <a href="{% url 'car_schedule' %}" class="portal-item">
+            <div class="icon-container">
+                <i class="fas fa-car"></i>
+            </div>
+            <span>Car Sharing Schedule</span>
+        </a>
+        
+        <a href="{% url 'work_schedule' 'andrew' %}" class="portal-item">
+            <div class="icon-container">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <span>Andrew Work Schedule</span>
+        </a>
+        
+        <a href="{% url 'work_schedule' 'eduardo' %}" class="portal-item">
+            <div class="icon-container">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <span>Eduardo Work Schedule</span>
+        </a>
+        
+        {% if user.userprofile.is_admin %}
+        <a href="{% url 'admin_panel' %}" class="portal-item">
+            <div class="icon-container">
+                <i class="fas fa-cog"></i>
+            </div>
+            <span>Admin Panel</span>
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ user|title }} Work Schedule{% endblock %}
+
+{% block content %}
+<div class="work-schedule-page">
+    <div class="header">
+        <h1>{{ user|title }} Work Schedule</h1>
+    </div>
+    
+    <div class="schedule-content">
+        <p>Work schedule functionality coming soon...</p>
+        <p>This page will display {{ user }}'s work schedule and allow for schedule management.</p>
+    </div>
+    
+    <a href="{% url 'portal' %}" class="back-btn">← Back to Portal</a>
+</div>
+
+<style>
+.work-schedule-page {
+    min-height: 100vh;
+    background: white;
+    padding: 40px 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: #333;
+    font-weight: 300;
+}
+
+.schedule-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 40px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.schedule-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #666;
+}
+</style>
+{% endblock %}
+

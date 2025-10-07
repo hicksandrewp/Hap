@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Car Sharing Schedule{% endblock %}
+
+{% block content %}
+<div class="car-schedule-page">
+    <div class="header">
+        <img src="{% load static %}{% static 'images/tucson.png' %}" alt="2016 Hyundai Tucson Sport" class="car-image">
+        <h1>Car Sharing Schedule</h1>
+    </div>
+    
+    <div class="calendars-container">
+        <div class="calendar-section">
+            <h2>{{ october.month_name }} {{ october.year }}</h2>
+            <div class="calendar">
+                <div class="calendar-header">
+                    <div class="day-header">Sat</div>
+                    <div class="day-header">Sun</div>
+                    <div class="day-header">Mon</div>
+                    <div class="day-header">Tue</div>
+                    <div class="day-header">Wed</div>
+                    <div class="day-header">Thu</div>
+                    <div class="day-header">Fri</div>
+                </div>
+                {% for week in october.calendar %}
+                    <div class="calendar-week">
+                        {% for day in week %}
+                            <div class="calendar-day {% if day == 0 %}empty{% elif october.schedule|get_item:day == 'Andrew' %}andrew-day{% else %}eduardo-day{% endif %}">
+                                {% if day != 0 %}{{ day }}{% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="calendar-section">
+            <h2>{{ november.month_name }} {{ november.year }}</h2>
+            <div class="calendar">
+                <div class="calendar-header">
+                    <div class="day-header">Sat</div>
+                    <div class="day-header">Sun</div>
+                    <div class="day-header">Mon</div>
+                    <div class="day-header">Tue</div>
+                    <div class="day-header">Wed</div>
+                    <div class="day-header">Thu</div>
+                    <div class="day-header">Fri</div>
+                </div>
+                {% for week in november.calendar %}
+                    <div class="calendar-week">
+                        {% for day in week %}
+                            <div class="calendar-day {% if day == 0 %}empty{% elif november.schedule|get_item:day == 'Andrew' %}andrew-day{% else %}eduardo-day{% endif %}">
+                                {% if day != 0 %}{{ day }}{% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="legend">
+        <div class="legend-item">
+            <div class="color-box andrew-color"></div>
+            <span>Andrew</span>
+        </div>
+        <div class="legend-item">
+            <div class="color-box eduardo-color"></div>
+            <span>Eduardo</span>
+        </div>
+    </div>
+    
+    <a href="{% url 'portal' %}" class="back-btn">← Back to Portal</a>
+</div>
+{% endblock %}
+

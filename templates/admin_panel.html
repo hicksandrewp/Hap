@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+    <div class="admin-header">
+        <h1>Admin Panel</h1>
+        <a href="{% url 'portal' %}" class="back-btn">← Back to Portal</a>
+    </div>
+    
+    <div class="admin-content">
+        <div class="admin-section">
+            <h2>Add New User</h2>
+            <form method="post" class="admin-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_user">
+                <div class="form-row">
+                    {{ add_user_form.username }}
+                    {{ add_user_form.email }}
+                    {{ add_user_form.password }}
+                </div>
+                <button type="submit" class="btn-primary">Add User</button>
+            </form>
+        </div>
+        
+        <div class="admin-section">
+            <h2>Manage Users</h2>
+            <div class="users-table">
+                {% for user in users %}
+                <div class="user-row">
+                    <div class="user-info">
+                        <strong>{{ user.username }}</strong>
+                        <span>{{ user.email }}</span>
+                        <span class="status {% if user.is_active %}active{% else %}inactive{% endif %}">
+                            {% if user.is_active %}Active{% else %}Inactive{% endif %}
+                        </span>
+                    </div>
+                    <div class="user-actions">
+                        <form method="post" class="inline-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="reset_password">
+                            <input type="hidden" name="user_id" value="{{ user.id }}">
+                            <input type="text" name="new_password" placeholder="New password" required>
+                            <button type="submit" class="btn-secondary">Reset Password</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.admin-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    padding: 40px 20px;
+    color: white;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.admin-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.admin-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.admin-section h2 {
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.users-table {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.user-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.status.active {
+    color: #28a745;
+}
+
+.status.inactive {
+    color: #dc3545;
+}
+
+.inline-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-secondary {
+    padding: 8px 15px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .user-row {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .admin-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+</style>
+{% endblock %}
+
